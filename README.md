@@ -1,32 +1,103 @@
-# React + TypeScript + Vite
+# Roamly AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+AI-powered travel planning app that turns a destination, budget, travel style, pace, and interests into a personalized itinerary with daily activities, budget guidance, packing tips, and a polished trip view.
 
-Currently, two official plugins are available:
+## 🚀 Live Demo
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+| Service | Link |
+| --- | --- |
+| Frontend | https://roamly-ai-pi.vercel.app/ |
+| Backend API | https://roamly-ai.onrender.com |
+| Health Check | https://roamly-ai.onrender.com/health |
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- AI-generated trip itineraries powered by Google Gemini
+- Interactive trip builder with destination, duration, budget, pace, companions, and interests
+- Detailed itinerary view with day-by-day activities, travel tips, costs, and timing
+- Saved trips, discovery, profile, notifications, and AI concierge UI flows
+- Responsive React interface with modern travel-focused visuals
+- Express REST API with health check, itinerary generation, and saved-trip endpoints
 
-## Expanding the Oxlint configuration
+## 🛠️ Tech Stack
 
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `oxlint-tsgolint` and editing `.oxlintrc.json`:
+| Layer | Technologies |
+| --- | --- |
+| Frontend | React, TypeScript, Vite, React Router, Tailwind CSS |
+| Backend | Node.js, Express, TypeScript |
+| AI | Google Gemini via `@google/genai` |
+| Deployment | Vercel frontend, Render backend |
+| Tooling | Oxlint, npm |
 
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+## 📦 Getting Started
+
+### 1. Clone and install
+
+```bash
+git clone <repo-url>
+cd roamly-ai
+npm install
+cd server && npm install
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+### 2. Configure environment variables
+
+Create a frontend `.env.local` in the project root:
+
+```env
+VITE_API_URL=https://roamly-ai.onrender.com
+```
+
+Create a backend `.env` inside `server/`:
+
+```env
+GEMINI_API_KEY=your_gemini_api_key_here
+PORT=4000
+FRONTEND_URL=https://roamly-ai-pi.vercel.app
+```
+
+### 3. Run locally
+
+Frontend:
+
+```bash
+npm run dev
+```
+
+Backend:
+
+```bash
+cd server
+npm run dev
+```
+
+## 🔐 Environment Variables
+
+| App | Variable | Purpose |
+| --- | --- | --- |
+| Frontend | `VITE_API_URL` | Backend API base URL used by the Vite app |
+| Backend | `GEMINI_API_KEY` | Google Gemini API key for itinerary generation |
+| Backend | `PORT` | Server port |
+| Backend | `FRONTEND_URL` | Allowed frontend origin for CORS |
+
+## 🧭 API Overview
+
+| Method | Endpoint | Description |
+| --- | --- | --- |
+| `GET` | `/health` | Backend health check |
+| `POST` | `/api/itineraries/generate` | Generate an AI itinerary |
+| `GET` | `/api/itineraries/:id` | Fetch an itinerary |
+| `PUT` | `/api/itineraries/:id` | Update an itinerary |
+| `GET` | `/api/trips` | List saved trips |
+| `POST` | `/api/trips` | Save a trip |
+
+## 🔮 Future Improvements
+
+- Add persistent database storage for users, trips, and itineraries
+- Add authentication and user-specific saved trips
+- Improve itinerary editing and PDF export workflows
+- Add automated tests for API routes and core UI flows
+
+## 🙌 Credits
+
+Built as a full-stack AI travel planning project using React, Express, TypeScript, and Google Gemini.
