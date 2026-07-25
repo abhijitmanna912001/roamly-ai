@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { Button } from '../components/ui/Button';
 import { Badge } from '../components/ui/Badge';
+import { apiUrl } from '../config/api';
 
 export const PlanTripPage: React.FC = () => {
   const navigate = useNavigate();
@@ -39,7 +40,7 @@ export const PlanTripPage: React.FC = () => {
   const handleGenerate = async () => {
     setIsGenerating(true);
     try {
-      const response = await fetch('http://localhost:3001/api/itineraries/generate', {
+      const response = await fetch(apiUrl('/api/itineraries/generate'), {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
